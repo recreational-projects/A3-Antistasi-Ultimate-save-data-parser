@@ -117,13 +117,13 @@ class SaveData(msgspec.Struct, kw_only=True):
     unlockedVehicleTypes: list[str]  # e.g. ["Unarmed Cars", "Armed Cars"]
     posHQ: PosHQ
     """`Position` and heading of HQ objects as a `PosHQ` instance."""
-    watchpostsFIA: list[tuple[Position, list[str]]]  # including empty []
-    roadblocksFIA: list[tuple[Position, list[str]]]  # including empty []
-    hmgpostsFIA: list[tuple[Position, list[str]]]  # including empty []
-    atpostsFIA: list[tuple[Position, list[str]]]  # including empty []
-    aapostsFIA: list[tuple[Position, list[str]]]  # including empty []
-    constructionsX: list[Position]  # including empty []
-    rebelLoadouts: dict[str, object]  # including empty {}
+    watchpostsFIA: list[tuple[Position, list[str]]]
+    roadblocksFIA: list[tuple[Position, list[str]]]
+    hmgpostsFIA: list[tuple[Position, list[str], tuple[Position, float]]]
+    atpostsFIA: list[tuple[Position, list[str], tuple[Position, float]]]
+    aapostsFIA: list[tuple[Position, list[str], tuple[Position, float]]]
+    constructionsX: list[Position]
+    rebelLoadouts: dict[str, object]
 
     # Rival faction:
     isRivalsDiscoveryQuestAssigned: bool

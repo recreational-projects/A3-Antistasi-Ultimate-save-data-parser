@@ -284,7 +284,7 @@
     1977.09,
     412.31
   ],
-"minesX": [
+  "minesX": [
   [
     "vn_mine_m14_ammo",
     [
@@ -321,5 +321,80 @@
     ],
     0
   ]
+  ],
+  "aapostsFIA": [
+    [
+      [
+        22175.3,
+        14543.3,
+        0
+      ],
+      [
+        "loadouts_reb_militia_SquadLeader",
+        "loadouts_reb_militia_MachineGunner",
+        "loadouts_reb_militia_Rifleman",
+        "loadouts_reb_militia_Rifleman",
+        "loadouts_reb_militia_AA",
+        "loadouts_reb_militia_Medic"
+      ],
+      [
+        [
+          22175.3,
+          14543.3,
+          0
+        ],
+        225
+      ]
+    ]
+  ],
+  "atpostsFIA": [
+    [
+      [
+        19352.4,
+        12861.9,
+        0
+      ],
+      [
+        "loadouts_reb_militia_SquadLeader",
+        "loadouts_reb_militia_Rifleman",
+        "loadouts_reb_militia_AT",
+        "loadouts_reb_militia_LAT",
+        "loadouts_reb_militia_Rifleman",
+        "loadouts_reb_militia_Medic"
+      ],
+      [
+        [
+          19352.4,
+          12861.9,
+          0
+        ],
+        161.565
+      ]
+    ]
+  ],
+  "hmgpostsFIA": [
+    [
+      [
+        20786,
+        15965.8,
+        0
+      ],
+      [
+        "loadouts_reb_militia_SquadLeader",
+        "loadouts_reb_militia_MachineGunner",
+        "loadouts_reb_militia_Rifleman",
+        "loadouts_reb_militia_Rifleman",
+        "loadouts_reb_militia_LAT",
+        "loadouts_reb_militia_Medic"
+      ],
+      [
+        [
+          20786,
+          15965.8,
+          0
+        ],
+        166.793
+      ]
+    ]
   ]
 }
