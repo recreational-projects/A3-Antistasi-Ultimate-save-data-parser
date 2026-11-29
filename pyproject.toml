@@ -1,6 +1,6 @@
 [project]
 name = "a3-antistasi-ultimate-save-data-parser"
-version = "0.11.0"
+version = "0.12.0"
 description = "Parse Antistasi Ultimate JSON save data"
 readme = "README.md"
 authors = [
@@ -27,7 +27,7 @@ dev = [
     "pdoc==16.0.0",
     "pyrefly==1.5.0",
     "pytest==9.2.0",
-    "ruff==0.17.4",
+    "ruff==0.17.6",
 ]
 
 [tool.pyrefly]
