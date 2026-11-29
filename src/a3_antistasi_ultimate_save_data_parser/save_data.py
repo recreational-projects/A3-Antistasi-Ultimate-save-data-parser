@@ -56,9 +56,10 @@ class SaveData(msgspec.Struct, kw_only=True):
                 "posHQ": msgspec.convert(raw["posHQ"], type=PosHQ),
                 "players": PlayerData._dict_from_raw_dict(raw),
                 "params": Params._from_dict(raw["params"]),
-            },
+            },  # members that require explicit conversion
         )
-        return msgspec.convert(raw, type=cls)  # this does re-validate some data
+        return msgspec.convert(raw, type=cls)
+        # conversion to final form; this does re-convert/validate some data
 
     __DERIVED_FIELDS__: ClassVar[set[str]] = {
         "__a3_antistasi_ultimate_save_data_parser_version__",
@@ -91,7 +92,9 @@ class SaveData(msgspec.Struct, kw_only=True):
     players: dict[SteamId64, PlayerData] = {}
     """`dict` mapping `.types.SteamId64` to `.player_data.PlayerData` instances.
 
-    Does not correspond directly to a source JSON key.
+    Does not correspond directly to a source JSON key;
+    is compiled from multiple keys like
+    'player_12345678901234567_moneyX', 'player_12345678901234567_personalGarage'.
     """
 
     # World:
@@ -102,12 +105,18 @@ class SaveData(msgspec.Struct, kw_only=True):
 
     # Zones:
     revealedZones: list[str]
-    """List of marker/town names."""
+    """List of 'factory', 'outpost' [, 'resource', 'seaport' ?] mission markers
+    and `hill` (only?) locations.
+    Does not appear to intersect with `mrkCSAT`."""
     mrkCSAT: list[str]
-    """List of marker/town names held by Invaders."""
+    """List of 'airport', 'factory', 'milbase', 'outpost', 'seaport'
+    mission markers held by Invaders."""
     mrkSDK: list[str]  # marker names inc. "SyndHQ"
-    """List of marker/town names held by Rebels."""
+    """List of 'SyndHQ', 'factory', 'outpost', 'resource' [, 'seaport' ?]
+    mission markers
+    and town locations held by Rebels.
 
+    Key 'SyndHQ' appears to be the default Rebel HQ."""
     # Rebel faction:
     hr: int
     resourcesFIA: int
@@ -117,11 +126,50 @@ class SaveData(msgspec.Struct, kw_only=True):
     unlockedVehicleTypes: list[str]  # e.g. ["Unarmed Cars", "Armed Cars"]
     posHQ: PosHQ
     """`Position` and heading of HQ objects as a `PosHQ` instance."""
-    watchpostsFIA: list[tuple[Position, list[str]]]
-    roadblocksFIA: list[tuple[Position, list[str]]]
-    hmgpostsFIA: list[tuple[Position, list[str], tuple[Position, float]]]
-    atpostsFIA: list[tuple[Position, list[str], tuple[Position, float]]]
-    aapostsFIA: list[tuple[Position, list[str], tuple[Position, float]]]
+    watchpostsFIA: list[
+        tuple[
+            Position,
+            list[str],
+        ]
+    ]
+    """Rebel watchposts."""
+    roadblocksFIA: list[
+        tuple[
+            Position,
+            list[str],
+        ]
+    ]
+    """Rebel roadblocks."""
+    hmgpostsFIA: list[
+        tuple[
+            Position,
+            list[str],
+            tuple[Position, float],
+        ]
+    ]
+    """Rebel HMG emplacements.
+
+     The third value of the tuple is probably the `Position` and heading of the weapon."""
+    atpostsFIA: list[
+        tuple[
+            Position,
+            list[str],
+            tuple[Position, float],
+        ]
+    ]
+    """Rebel AT emplacements.
+
+    The third value of the tuple is probably the `Position` and heading of the weapon."""
+    aapostsFIA: list[
+        tuple[
+            Position,
+            list[str],
+            tuple[Position, float],
+        ]
+    ]
+    """Rebel AA emplacements.
+
+    The third value of the tuple is probably the `Position` and heading of the weapon."""
     constructionsX: list[Position]
     rebelLoadouts: dict[str, object]
 
@@ -146,13 +194,25 @@ class SaveData(msgspec.Struct, kw_only=True):
     prestigeOPFOR: list[float]  # variable length
 
     # Neutral entities:
-    minesX: list[tuple[str, Position, tuple[int], int]]
-    destroyedBuildings: list[Position]  # including empty []
-    destroyedMilAdmins: list[Position]  # including empty []
+    minesX: list[
+        tuple[
+            str,
+            Position,
+            tuple[int],
+            int,
+        ]
+    ]
+    destroyedBuildings: list[Position]
+    destroyedMilAdmins: list[Position]
     destroyedSites: list[Position]
-    antennas: list[Position]  # including empty []
+    antennas: list[Position]
     """Destroyed antennas."""
-    A3A_fuelAmountleftArray: list[tuple[Position, float]]
+    A3A_fuelAmountleftArray: list[
+        tuple[
+            Position,
+            float,
+        ]
+    ]
 
     # Trader:
     isTraderQuestCompleted: bool
@@ -185,7 +245,7 @@ class SaveData(msgspec.Struct, kw_only=True):
 
 
 class PosHQ(msgspec.Struct, array_like=True, kw_only=True, forbid_unknown_fields=True):
-    """`Position` and heading of HQ objects.
+    """`Position` and heading of Rebel HQ objects.
 
     Corresponds to source JSON `posHQ` field.
     """
