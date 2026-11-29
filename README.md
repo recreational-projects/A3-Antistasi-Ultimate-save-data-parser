@@ -110,10 +110,16 @@ idleTimeout":300,"A3A_invaderBalanceMul":12,"A3A_isUAVAFK":true,"A3A_isZeusAFK":
 Note that output JSON won't match source JSON, as the point of the library is to add structure/context to the data;
 there isn't an obvious need to then feed it back into the game.
 
+
+## Documentation
+
+https://recreational-projects.github.io/A3-Antistasi-Ultimate-save-data-parser
+
 ## License
 
 This project is licensed under the MIT License - the same as
 [Antistasi Ultimate source code](https://github.com/Antistasi-Ultimate-Community/A3-Antistasi-Ultimate).
+
 
 ## Development
 
