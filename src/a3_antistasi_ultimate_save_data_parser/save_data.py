@@ -105,11 +105,12 @@ class SaveData(msgspec.Struct, kw_only=True):
 
     # Zones:
     revealedZones: list[str]
-    """List of 'factory', 'outpost' [, 'resource', 'seaport' ?] mission markers
-    and `hill` (only?) locations.
+    """List of 'airport', 'control', 'factory', 'milbase', 'outpost', 'resource',
+    'seaport' mission markers
+    and `hill` and town locations.
     Does not appear to intersect with `mrkCSAT`."""
     mrkCSAT: list[str]
-    """List of 'airport', 'factory', 'milbase', 'outpost', 'seaport'
+    """List of 'airport', 'factory', 'milbase', 'outpost', 'resource', 'seaport'
     mission markers held by Invaders."""
     mrkSDK: list[str]  # marker names inc. "SyndHQ"
     """List of 'SyndHQ', 'factory', 'outpost', 'resource' [, 'seaport' ?]
