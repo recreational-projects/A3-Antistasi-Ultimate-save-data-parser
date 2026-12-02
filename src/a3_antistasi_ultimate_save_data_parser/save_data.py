@@ -149,7 +149,8 @@ class SaveData(msgspec.Struct, kw_only=True):
     ]
     """Rebel HMG emplacements.
 
-     The third value of the tuple is probably the `Position` and heading of the weapon."""
+    The third value of each tuple is probably
+    the `Position` and heading of the weapon."""
     atpostsFIA: list[
         tuple[
             Position,
@@ -159,7 +160,8 @@ class SaveData(msgspec.Struct, kw_only=True):
     ]
     """Rebel AT emplacements.
 
-    The third value of the tuple is probably the `Position` and heading of the weapon."""
+    The third value of the tuple is probably
+    the `Position` and heading of the weapon."""
     aapostsFIA: list[
         tuple[
             Position,
@@ -169,7 +171,8 @@ class SaveData(msgspec.Struct, kw_only=True):
     ]
     """Rebel AA emplacements.
 
-    The third value of the tuple is probably the `Position` and heading of the weapon."""
+    The third value of the tuple is probably
+    the `Position` and heading of the weapon."""
     constructionsX: list[Position]
     rebelLoadouts: dict[str, object]
 
@@ -219,14 +222,37 @@ class SaveData(msgspec.Struct, kw_only=True):
     traderPosition: Position2D | None
     traderDiscount: int
 
+    # Garrison:
+    garrison: list[
+        tuple[
+            str,
+            list[str],
+            float,
+            float,
+            float,
+        ]
+    ]
+    """First element of each tuple is
+    an 'airport', 'factory', 'milbase', 'outpost', 'resource', 'seaport', 'SyndHQ'
+    mission marker or town name."""
+    usesWurzelGarrison: bool
+    wurzelGarrison: list[
+        tuple[
+            str,
+            list[tuple[object, object, object]],
+            list[tuple[object, object, object]],
+            list[object],
+        ]
+    ]
+    """First element of each tuple is
+    an 'airport', 'factory', 'milbase', 'outpost', 'resource', 'seaport', 'SyndHQ'
+    mission marker or town name."""
+
     # Other / TODO:
     DLC: list[str] = []
     HQKnowledge: list[object]  # observed pattern: [float, float, [], []]
     tasks: list[object]
     bombRuns: int
-    usesWurzelGarrison: bool
-    wurzelGarrison: list[list[str | list[object]]]
-    """Where `str` is a marker/town name."""
     supportPoints: int
     killZones: list[list[str | list[object]]]
     """Where `str` is a marker name."""
@@ -241,7 +267,6 @@ class SaveData(msgspec.Struct, kw_only=True):
     testingTimerIsActive: bool
     saveDataPlugins: dict[object, object]
     addonVics: list[object]
-    garrison: list[list[object]]
 
 
 class PosHQ(msgspec.Struct, array_like=True, kw_only=True, forbid_unknown_fields=True):
