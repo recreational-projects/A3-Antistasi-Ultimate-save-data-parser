@@ -9,7 +9,7 @@ exclude-newer-span = "P7D"
 
 [[package]]
 name = "a3-antistasi-ultimate-save-data-parser"
-version = "0.12.0"
+version = "0.13.0"
 source = { editable = "." }
 dependencies = [
     { name = "msgspec" },
