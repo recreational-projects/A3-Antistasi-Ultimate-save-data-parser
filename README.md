@@ -20,13 +20,13 @@ Pre-release/beta.
 From GitHub, specifying a version via tag, e.g:
 
 ```shell
-uv add git+https://github.com/recreational-projects/A3-Antistasi-Ultimate-save-data-parser --tag v0.12.0
+uv add git+https://github.com/recreational-projects/A3-Antistasi-Ultimate-save-data-parser --tag v0.13.0
 ```
 
 or with `pip`:
 
 ```shell
-pip install git+https://github.com/recreational-projects/A3-Antistasi-Ultimate-save-data-parser@v0.12.0
+pip install git+https://github.com/recreational-projects/A3-Antistasi-Ultimate-save-data-parser@v0.13.0
 ```
 
 
