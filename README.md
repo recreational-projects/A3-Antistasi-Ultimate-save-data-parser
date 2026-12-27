@@ -101,12 +101,12 @@ Then a recoding to JSON like:
 
 ```shell
 SAVEDATA OBJECT -> JSON
-b'{"a3_antistasi_ultimate_save_data_parser_version":"0.0.4","name":"RHS PKL Unsung 1 
+b'{"a3_antistasi_ultimate_save_data_parser_version":"0.0.4","name":"RHS PKL Unsung 1
 test","saveTime":"2026-10-22T14:20:40.383000Z","map":"rhspkl","serverID":false,"campaignID":"10ba0f24-f1cd-4e5b-a2f2-9f6822a393a8","version":"12.2.0.0","params":{"A3A_attackHQProximityMul":3,"A3A_builderAllowRoads":false,"A3A_builderBuildTime":5,"A3A_builderLimit":
 300,"A3A_builderPermissions":3,"A3A_diameterExtendedCaptureArea":0,"A3A_enemyAttackMul":10,"A3A_enemyBalanceMul":11,"A3A_enemyResponseTime":10,"A3A_enemySkillMul":2,"A3A_flagGarageBlock":0,"A3A_GCThreshold":-1,"A3A_guestCommander":true,"A3A_guestItemLimit":25,"A3A_
 idleTimeout":300,"A3A_invaderBalanceMul":12,"A3A_isUAVAFK":true,"A3A_isZeusAFK":true,"A3A_logDebugConsole":1,"A3A_rebelGarrisonGroupSize":8,"A3A_rebelGarrisonLimit":24,"A3A_rebelSkillMul":2,"A3A_removeRestore":false,"A3A_reviveTime":16,"A3A_roadBlocksBaseChance":0,
 ...
-``` 
+```
 Note that output JSON won't match source JSON, as the point of the library is to add structure/context to the data;
 there isn't an obvious need to then feed it back into the game.
 
