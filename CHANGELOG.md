@@ -16,7 +16,7 @@ and this project tries to adhere to [Semantic Versioning](https://semver.org/spe
 
 ### Added
 
-* Extract `Position`s from `SaveData.minesX` 
+* Extract `Position`s from `SaveData.minesX`
 
 ### Fixed
 
@@ -39,7 +39,7 @@ and this project tries to adhere to [Semantic Versioning](https://semver.org/spe
 ### Added
 
 * `SaveData.from_json_file()`
-* Ignore `A3UE_YourExtenderName_ParamName` param and related non-data params: 
+* Ignore `A3UE_YourExtenderName_ParamName` param and related non-data params:
   probably placeholders introduced by an in-development A3U extender
 
 ### Changed
@@ -86,7 +86,7 @@ and this project tries to adhere to [Semantic Versioning](https://semver.org/spe
 
 * `SaveData.params` handles missing `A3UE_YourExtenderName_ParamName` placeholder param
 * `SaveData.params` discards `A3A_showGroupBar` removed from AU v12.3.0.0
-  (as it can probably still appear in exports from AU >= v12.3.0.0, if made from existing AU < 12.3.0.0 saves) 
+  (as it can probably still appear in exports from AU >= v12.3.0.0, if made from existing AU < 12.3.0.0 saves)
 
 
 ## [0.6.0] - 2026-11-02
@@ -161,7 +161,7 @@ and this project tries to adhere to [Semantic Versioning](https://semver.org/spe
 
 ### Fixed
 
-* `SaveData` parsing failed on `'traderPosition': []` - is now parsed as `None` 
+* `SaveData` parsing failed on `'traderPosition': []` - is now parsed as `None`
 
 ### Removed
 

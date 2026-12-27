@@ -11,8 +11,6 @@ import msgspec
 if TYPE_CHECKING:
     from a3_antistasi_ultimate_save_data_parser.types import _JSONDictNode
 
-_EXTENDER_PARAM_PREFIX = "A3UE"
-
 
 class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
     """Mission parameters.
@@ -53,10 +51,8 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
             "DeprecatedParams",
         }
     )
-
-    _IGNORED_KEY_SUFFIX_PATTERNS: ClassVar[tuple[str, ...]] = ("Spacer", "Spacer2")
+    _NON_DATA_KEY_SUFFIX_PATTERNS: ClassVar[tuple[str, ...]] = ("Spacer", "Spacer2")
     """"Artifacts of in-game UI."""
-
     _IGNORED_KEYS: ClassVar[frozenset[str]] = frozenset(
         {
             # removed:
@@ -70,7 +66,11 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
         }
     )
 
-    _IGNORED_KEY_PREFIX_PATTERNS: ClassVar[tuple[str, ...]] = ("A3UE",)
+    _IGNORED_KEY_PREFIX_PATTERNS: ClassVar[tuple[str, ...]] = (
+        "A3UE_",
+        "A3A_tweak_",
+        "A3A_selfReviveTweak_",
+    )
     """"Extender params ignored for now."""
 
     basic: BasicParams
@@ -180,7 +180,7 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
         return (
             key in cls._NON_DATA_KEYS
             or key in cls._IGNORED_KEYS
-            or key.endswith(cls._IGNORED_KEY_SUFFIX_PATTERNS)
+            or key.endswith(cls._NON_DATA_KEY_SUFFIX_PATTERNS)
             or key.startswith(cls._IGNORED_KEY_PREFIX_PATTERNS)
         )
 
