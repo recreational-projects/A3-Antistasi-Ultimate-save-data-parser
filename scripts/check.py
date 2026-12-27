@@ -81,14 +81,21 @@ def main() -> None:
     missing_params_input_keys = (
         params_handled_keys - input_dict["params"].keys() - _keys_to_ignore
     )
-    extra_params_input_keys = (
-        input_dict["params"].keys() - params_handled_keys - player_input_keys
-    )
+    extra_params_input_keys = {
+        k
+        for k in set(
+            input_dict["params"].keys()
+            - params_handled_keys
+            - player_input_keys
+            - Params._NON_DATA_KEYS
+        )
+        if not k.endswith(Params._NON_DATA_KEY_SUFFIX_PATTERNS)
+    }
 
     print("\nPARAMS:")
     print("\n`Params` members missing from input `params`:")
     _print_iterable(missing_params_input_keys)
-    print("\nKeys in input `params` not required by `Params`:")
+    print("\nKeys in input `params` not required by `Params`, ignoring non-data keys:")
     _print_iterable(extra_params_input_keys)
 
     print("\nAttempting to structure input dict `params` as `Params`:")
