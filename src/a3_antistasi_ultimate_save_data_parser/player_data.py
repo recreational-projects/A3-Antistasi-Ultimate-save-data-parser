@@ -50,12 +50,11 @@ class PlayerData(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
         from e.g. the initial conversion of save data JSON to `dict` of Python builtins,
         which contains keys like 'player_STEAM_ID_scorePlayer'.
         """
-        field_names = {f.name for f in msgspec.structs.fields(cls)}
         player_data = {
             field_name: raw_dict[
                 f"{_SOURCE_PLAYER_FIELDS_PREFIX}{steam_id}_{field_name}"
             ]
-            for field_name in field_names
+            for field_name in cls.__struct_fields__
         }
         return msgspec.convert(player_data, type=cls)
 

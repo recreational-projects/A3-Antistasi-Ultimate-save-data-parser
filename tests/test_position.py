@@ -12,9 +12,9 @@ class TestPosition2D:
         """Test that instance can be created from 2-value `list`."""
         # arrange
         # act
-        my_pos = msgspec.convert([1977.09, 412.31], type=Position2D)
+        p = msgspec.convert([1977.09, 412.31], type=Position2D)
         # assert
-        assert isinstance(my_pos, Position2D)
+        assert isinstance(p, Position2D)
 
 
 class TestPosition:
@@ -24,6 +24,6 @@ class TestPosition:
         """Test that instance can be converted from 3-value `list`."""
         # arrange
         # act
-        my_pos = msgspec.convert([2080.5, 7477.51, 0.00137329], type=Position)
+        p = msgspec.convert([2080.5, 7477.51, 0.00137329], type=Position)
         # assert
-        assert isinstance(my_pos, Position)
+        assert isinstance(p, Position)

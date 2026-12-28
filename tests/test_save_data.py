@@ -28,7 +28,7 @@ _PACKAGE_VERSION = importlib.metadata.version("a3_antistasi_ultimate_save_data_p
 class TestSaveData:
     """Tests for `SaveData` class."""
 
-    def test_base_sample_data_contains_all_members(
+    def test_sample_data_contains_all_members(
         self,
         base_sample_dict: _JSONDictNode,
     ) -> None:
@@ -46,7 +46,7 @@ class TestSaveData:
         )
 
     def test_from_json_file(self, base_sample_path: Path) -> None:
-        """Test `SaveData.from_json_file()`."""
+        """Test that `SaveData` can be created from a JSON file."""
         # arrange
         # act
         sd = SaveData.from_json_file(base_sample_path)
@@ -54,7 +54,7 @@ class TestSaveData:
         assert isinstance(sd, SaveData)
 
     def test_from_json_str(self, base_sample_str: str) -> None:
-        """Test `SaveData.from_json_str()`."""
+        """Test that `SaveData` can be created from a JSON `str`."""
         # arrange
         # act
         sd = SaveData.from_json_str(base_sample_str)

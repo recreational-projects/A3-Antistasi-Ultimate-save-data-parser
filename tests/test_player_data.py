@@ -15,17 +15,17 @@ class TestPlayer:
         """Test that `PlayerData` can be created from root of sample `dict`."""
         # arrange
         # act
-        my_player = PlayerData._from_raw_dict(
+        pd = PlayerData._from_raw_dict(
             raw_dict=base_sample_dict, steam_id=12345678901234567
         )
         # assert
-        assert isinstance(my_player, PlayerData)
+        assert isinstance(pd, PlayerData)
 
     def test_dict_from_raw_dict(self, base_sample_dict: _JSONDictNode) -> None:
         """Test that `PlayerData` dict can be created from root of sample `dict`."""
         # arrange
         # act
-        my_player_dict = PlayerData._dict_from_raw_dict(base_sample_dict)
+        dict_ = PlayerData._dict_from_raw_dict(base_sample_dict)
         # assert
-        assert my_player_dict.keys() == {12345678901234567}
-        assert isinstance(my_player_dict[12345678901234567], PlayerData)
+        assert dict_.keys() == {12345678901234567}
+        assert isinstance(dict_[12345678901234567], PlayerData)
