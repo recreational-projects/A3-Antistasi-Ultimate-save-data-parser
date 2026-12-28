@@ -18,6 +18,9 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
     Ref: https://github.com/Antistasi-Ultimate-Community/A3-Antistasi-Ultimate/blob/unstable/A3A/addons/core/Params.hpp
     """
 
+    __DERIVED_FIELDS__: ClassVar[set[str]] = {"extra"}
+    """@public Fields that are derived during parsing, so will never be in input."""
+
     _NON_DATA_KEYS: ClassVar[frozenset[str]] = frozenset(
         {
             "AllParams",
@@ -65,13 +68,6 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
             # Explicitly discard these placeholders, probably from in-dev extender
         }
     )
-
-    _IGNORED_KEY_PREFIX_PATTERNS: ClassVar[tuple[str, ...]] = (
-        "A3UE_",
-        "A3A_tweak_",
-        "A3A_selfReviveTweak_",
-    )
-    """"Extender params ignored for now."""
 
     basic: BasicParams
     """Contains Basic mission parameters as a `BasicParams` instance.
@@ -128,16 +124,25 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
     but reflects AU source code structure.
     """
     A3A_flagGarageBlock: int
+    extra: dict = {}
+    """Contains aditional mission parameters, e.g. from extender mods, as a `dict`.
+
+    Doesn't directly correspond to a source JSON key.
+    """
 
     @classmethod
     def _from_dict(cls, dict_: _JSONDictNode) -> Self:
         """Construct a type-validated instance from a `dict` JSON conversion."""
-        sub_params, consumed_keys = cls._extract_sub_params(dict_)
+        sub_params_dict, consumed_keys = cls._extract_sub_params(dict_)
         keys_to_handle = dict_.keys() - consumed_keys - cls._keys_to_ignore(dict_)
-        remaining_data = {k: dict_[k] for k in keys_to_handle if k in dict_}
+        fields = set(cls.__struct_fields__)
+        params_dict = {k: dict_[k] for k in keys_to_handle & fields}
+        extras_dict = {k: dict_[k] for k in keys_to_handle - fields}
 
         try:
-            return msgspec.convert({**remaining_data, **sub_params}, type=cls)
+            return msgspec.convert(
+                {**params_dict, **sub_params_dict, "extra": extras_dict}, type=cls
+            )
         except msgspec.ValidationError as e:
             err_msg = f"Failed to create `{cls.__name__}` instance: {e.__class__}: {e}"
             raise ValueError(err_msg) from e
@@ -181,7 +186,6 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
             key in cls._NON_DATA_KEYS
             or key in cls._IGNORED_KEYS
             or key.endswith(cls._NON_DATA_KEY_SUFFIX_PATTERNS)
-            or key.startswith(cls._IGNORED_KEY_PREFIX_PATTERNS)
         )
 
 
