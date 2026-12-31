@@ -12,7 +12,7 @@ import msgspec
 from .params import Params
 from .player_data import PlayerData
 from .position import Position, Position2D
-from .types import SteamId64
+from .types import Heading, SteamId64
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -94,7 +94,7 @@ class SaveData(msgspec.Struct, kw_only=True):
 
     Does not correspond directly to a source JSON key;
     is compiled from multiple keys like
-    'player_12345678901234567_moneyX', 'player_12345678901234567_personalGarage'.
+    `'player_12345678901234567_moneyX'`, `'player_12345678901234567_personalGarage'`.
     """
 
     # World:
@@ -105,19 +105,18 @@ class SaveData(msgspec.Struct, kw_only=True):
 
     # Zones:
     revealedZones: list[str]
-    """List of 'airport', 'control', 'factory', 'milbase', 'outpost', 'resource',
-    'seaport' mission markers
-    and `hill` and town locations.
+    """List of 'airport', 'factory', 'milbase', 'outpost', 'resource', 'seaport',
+    'control' markers and hill, town locations.
+
     Does not appear to intersect with `mrkCSAT`.
     Towns might only appear here if `self.params.ai.hideEnemyMarkers` is `False`?`
     """
     mrkCSAT: list[str]
     """List of 'airport', 'factory', 'milbase', 'outpost', 'resource', 'seaport'
-    mission markers held by Invaders."""
+    markers held by Invaders."""
     mrkSDK: list[str]  # marker names inc. "SyndHQ"
     """List of 'SyndHQ', 'factory', 'outpost', 'resource' [, 'seaport' ?]
-    mission markers
-    and town locations held by Rebels.
+    markers and town locations held by Rebels.
 
     Key 'SyndHQ' appears to be the default Rebel HQ."""
     # Rebel faction:
@@ -128,7 +127,7 @@ class SaveData(msgspec.Struct, kw_only=True):
     petrosPosition: Position
     unlockedVehicleTypes: list[str]  # e.g. ["Unarmed Cars", "Armed Cars"]
     posHQ: PosHQ
-    """`Position` and heading of HQ objects as a `PosHQ` instance."""
+    """Rebel HQ objects as a `PosHQ` instance."""
     watchpostsFIA: list[
         tuple[
             Position,
@@ -152,30 +151,30 @@ class SaveData(msgspec.Struct, kw_only=True):
     ]
     """Rebel HMG emplacements.
 
-    The third value of each tuple is probably
-    the `Position` and heading of the weapon."""
+    The third element of each tuple is probably
+    the `.position.Position` and `.types.Heading` of the weapon."""
     atpostsFIA: list[
         tuple[
             Position,
             list[str],
-            tuple[Position, float],
+            tuple[Position, Heading],
         ]
     ]
     """Rebel AT emplacements.
 
-    The third value of the tuple is probably
-    the `Position` and heading of the weapon."""
+    The third element of each tuple is probably
+    the `.position.Position` and `.types.Heading` of the weapon."""
     aapostsFIA: list[
         tuple[
             Position,
             list[str],
-            tuple[Position, float],
+            tuple[Position, Heading],
         ]
     ]
     """Rebel AA emplacements.
 
-    The third value of the tuple is probably
-    the `Position` and heading of the weapon."""
+    The third value of each tuple is probably
+    the `.position.Position` and `.types.Heading` of the weapon."""
     constructionsX: list[Position]
     rebelLoadouts: dict[str, object]
 
@@ -187,7 +186,7 @@ class SaveData(msgspec.Struct, kw_only=True):
     rivalsExcludedLocations: dict[str, object]  # including empty {}
     nextRivalsLocationReveal: float
     controlsSDK: list[str]
-    """List of marker/town names."""
+    """List of markers and town locations."""
     inactivityRivals: tuple[int, list[list[float]]]
 
     # Occupants and Invaders:
@@ -237,7 +236,7 @@ class SaveData(msgspec.Struct, kw_only=True):
     ]
     """First element of each tuple is
     an 'airport', 'factory', 'milbase', 'outpost', 'resource', 'seaport', 'SyndHQ'
-    mission marker or town name."""
+    marker or a town location name."""
     usesWurzelGarrison: bool
     wurzelGarrison: list[
         tuple[
@@ -249,7 +248,7 @@ class SaveData(msgspec.Struct, kw_only=True):
     ]
     """First element of each tuple is
     an 'airport', 'factory', 'milbase', 'outpost', 'resource', 'seaport', 'SyndHQ'
-    mission marker or town name."""
+    marker or a town location name."""
 
     # Other / TODO:
     DLC: list[str] = []
@@ -275,20 +274,14 @@ class SaveData(msgspec.Struct, kw_only=True):
 
 
 class PosHQ(msgspec.Struct, array_like=True, kw_only=True, forbid_unknown_fields=True):
-    """`Position` and heading of Rebel HQ objects.
-
-    Corresponds to source JSON `posHQ` field.
-    """
+    """`.position.Position` and `.types.Heading` of Rebel HQ objects."""
 
     posHQ: Position
-    """Position of HQ marker (to be confirmed)."""
-    boxX: tuple[float, Position]
-    """Where `float` is a heading."""
-    mapX: tuple[float, Position]
-    """Where `float` is a heading."""
+    """`.position.Position` of HQ marker (to be confirmed)."""
+    boxX: tuple[Heading, Position]
+    mapX: tuple[Heading, Position]
     flagX: Position
-    vehicleBox: tuple[float, Position]
-    """Where `float` is a heading."""
+    vehicleBox: tuple[Heading, Position]
 
 
 def _convert_saveTime(
