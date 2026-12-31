@@ -35,8 +35,16 @@ class Params(Struct, kw_only=True, forbid_unknown_fields=True):
     Ref: https://github.com/Antistasi-Ultimate-Community/A3-Antistasi-Ultimate/blob/unstable/A3A/addons/core/Params.hpp
     """
 
-    __DERIVED_FIELDS__: ClassVar[set[str]] = {"extra"}
-    """@public Fields that are derived during parsing, so will never be in input."""
+    __DERIVED_FIELDS__: ClassVar[set[str]] = {
+        "basic",
+        "ai",
+        "bm",
+        "loot",
+        "builder",
+        "development",
+        "extra",
+    }
+    """@public Fields that are derived during parsing, so should never be in input."""
 
     basic: BasicParams
     """Contains Basic mission parameters as a `BasicParams` instance.
@@ -130,7 +138,7 @@ class Params(Struct, kw_only=True, forbid_unknown_fields=True):
 
     @classmethod
     def _keys_to_ignore(cls, dict_: _JSONDictNode) -> set[str]:
-        """Get a `set` of keys to ignore when creating a `Params` instance."""
+        """Get a specific `set` of keys to ignore when creating a `Params` instance."""
         return {k for k in dict_ if cls._is_ignored_key(k)}
 
     @classmethod

@@ -34,12 +34,10 @@ class TestParams:
         )
         handled_keys = (
             set(Params.__struct_fields__) | _sub_params_handled_keys
-        ) - _sub_params_types.keys()
+        ) - Params.__DERIVED_FIELDS__
         # act
         # assert
-        assert set(source_dict.keys()).issuperset(
-            handled_keys - Params.__DERIVED_FIELDS__
-        )
+        assert set(source_dict.keys()).issuperset(handled_keys)
 
     def test_from_dict(self, source_dict: _JSONDictNode) -> None:
         """Test that `Params` can be created from a `dict`."""
