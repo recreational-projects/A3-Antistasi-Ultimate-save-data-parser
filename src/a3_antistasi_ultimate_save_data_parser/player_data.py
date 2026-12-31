@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, Any, Self
 
-import msgspec
+from msgspec import Struct, convert
 
 from .types import _is_steam_id_64
 
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 _SOURCE_PLAYER_FIELDS_PREFIX = "player_"
 
 
-class PlayerData(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
+class PlayerData(Struct, kw_only=True, forbid_unknown_fields=True):
     """Data for a player.
 
     All field names correspond to source JSON keys,
@@ -56,7 +56,7 @@ class PlayerData(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
             ]
             for field_name in cls.__struct_fields__
         }
-        return msgspec.convert(player_data, type=cls)
+        return convert(player_data, type=cls)
 
 
 def _steam_id_64_from_player_data_key(key: str) -> int:

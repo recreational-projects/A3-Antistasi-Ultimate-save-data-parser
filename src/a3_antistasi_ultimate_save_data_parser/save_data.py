@@ -7,7 +7,8 @@ from pathlib import Path  # noqa: TC003 pdoc needs this for `SaveData.from_json_
 from typing import TYPE_CHECKING, ClassVar, Literal, Self
 from uuid import UUID
 
-import msgspec
+from msgspec import Struct, convert
+from msgspec import json as msgspec_json
 
 from .params import Params
 from .player_data import PlayerData
@@ -24,7 +25,7 @@ _PACKAGE_VERSION = importlib.metadata.version("a3_antistasi_ultimate_save_data_p
 type _RawPosition = Sequence[float | int]
 
 
-class SaveData(msgspec.Struct, kw_only=True):
+class SaveData(Struct, kw_only=True):
     """Provides an interface for Antistasi Ultimate JSON save data.
 
     Adds structure and context.
@@ -44,7 +45,7 @@ class SaveData(msgspec.Struct, kw_only=True):
     @classmethod
     def from_json_str(cls, json_str: str) -> Self:
         """Create a `SaveData` instance from a JSON string."""
-        raw = msgspec.json.decode(json_str)  # naive conversion to Python builtins
+        raw = msgspec_json.decode(json_str)  # naive conversion to Python builtins
         raw.update(
             {
                 "__a3_antistasi_ultimate_save_data_parser_version__": _PACKAGE_VERSION,
@@ -53,12 +54,12 @@ class SaveData(msgspec.Struct, kw_only=True):
                 "membersX": _convert_iterable_str_to_int(raw["membersX"]),
                 "savedPlayers": _convert_iterable_str_to_int(raw["savedPlayers"]),
                 "traderPosition": _convert_traderPosition(raw["traderPosition"]),
-                "posHQ": msgspec.convert(raw["posHQ"], type=PosHQ),
+                "posHQ": convert(raw["posHQ"], type=PosHQ),
                 "players": PlayerData._dict_from_raw_dict(raw),
                 "params": Params._from_dict(raw["params"]),
             },  # members that require explicit conversion
         )
-        return msgspec.convert(raw, type=cls)
+        return convert(raw, type=cls)
         # conversion to final form; this does re-convert/validate some data
 
     __DERIVED_FIELDS__: ClassVar[set[str]] = {
@@ -273,7 +274,7 @@ class SaveData(msgspec.Struct, kw_only=True):
     """Removed in AU 13.6.0. Optional for backward compatibility."""
 
 
-class PosHQ(msgspec.Struct, array_like=True, kw_only=True, forbid_unknown_fields=True):
+class PosHQ(Struct, array_like=True, kw_only=True, forbid_unknown_fields=True):
     """`.position.Position` and `.types.Heading` of Rebel HQ objects."""
 
     posHQ: Position

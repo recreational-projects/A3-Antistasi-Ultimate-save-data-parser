@@ -4,15 +4,16 @@ All field names correspond to source JSON keys (unless noted),
 so don't conform to conventional Python 'PEP8' naming patterns.
 """
 
+from abc import ABCMeta
 from typing import TYPE_CHECKING, ClassVar, Self
 
-import msgspec
+from msgspec import Struct, StructMeta, ValidationError, convert, structs
 
 if TYPE_CHECKING:
     from .types import _JSONDictNode
 
 
-class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
+class Params(Struct, kw_only=True, forbid_unknown_fields=True):
     """Mission parameters.
 
     Ref: https://github.com/Antistasi-Ultimate-Community/A3-Antistasi-Ultimate/blob/unstable/A3A/addons/core/Params.hpp
@@ -73,37 +74,42 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
     """Contains Basic mission parameters as a `BasicParams` instance.
 
     Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
+    but reflects AU source code structure and corresponds to 'Basic Parameters` UI page.
     """
     ai: AIParams
     """Contains AI and Balance mission parameters as an `AIParams` instance.
 
     Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
+    but reflects AU source code structure
+    and corresponds to 'AI and Balance Parameters` UI page.
     """
     bm: BMParams
-    """Contains BlackMarket mission parameters as a `BMParams` instance.
+    """Contains Black Market mission parameters as a `BMParams` instance.
 
     Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
-    """
-    builder: BuilderParams
-    """Contains Builder mission parameters as a `BuilderParams` instance.
-
-    Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
+    but reflects AU source code structure
+    and corresponds to part of 'Black Market and Loot Parameters` UI page.
     """
     loot: LootParams
     """Contains Loot mission parameters as a `LootParams` instance.
 
     Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
+    but reflects AU source code structure
+    and corresponds to part of 'Black Market and Loot Parameters` UI page.
+    """
+    builder: BuilderParams
+    """Contains Builder mission parameters as a `BuilderParams` instance.
+
+    Doesn't directly correspond to a source JSON key,
+    but reflects AU source code structure
+    and corresponds to 'Builder Parameters` UI page.
     """
     development: DevelopmentParams
     """Contains Development mission parameters as a `DevelopmentParams` instance.
 
     Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
+    but reflects AU source code structure
+    and corresponds to part of 'Experimental and Development Parameters` UI page.
     """
     A3A_flagGarageBlock: int
     extra: dict = {}
@@ -122,38 +128,36 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
         extras_dict = {k: dict_[k] for k in keys_to_handle - fields}
 
         try:
-            return msgspec.convert(
+            return convert(
                 {**params_dict, **sub_params_dict, "extra": extras_dict}, type=cls
             )
-        except msgspec.ValidationError as e:
+        except ValidationError as e:
             err_msg = f"Failed to create `{cls.__name__}` instance: {e.__class__}: {e}"
             raise ValueError(err_msg) from e
 
     @classmethod
     def _extract_sub_params(
         cls, dict_: _JSONDictNode
-    ) -> tuple[dict[str, ParamsCategory], set[str]]:
+    ) -> tuple[dict[str, ParamsCategoryBase], set[str]]:
         """Extract and convert all categorized sub-parameters from input mapping."""
-        sub_params: dict[str, ParamsCategory] = {}
+        sub_params: dict[str, ParamsCategoryBase] = {}
         consumed_keys: set[str] = set()
 
         for param_field_name, sub_param_type in cls._get_sub_params_types().items():
             field_names = sub_param_type.__struct_fields__
             sub_param_data = {f: dict_.get(f) for f in field_names}
-            sub_params[param_field_name] = msgspec.convert(
-                sub_param_data, sub_param_type
-            )
+            sub_params[param_field_name] = convert(sub_param_data, sub_param_type)
             consumed_keys.update(field_names)
 
         return sub_params, consumed_keys
 
     @classmethod
-    def _get_sub_params_types(cls) -> dict[str, type[ParamsCategory]]:
+    def _get_sub_params_types(cls) -> dict[str, type[ParamsCategoryBase]]:
         """Get a `dict` mapping sub parameter names to types, via introspection."""
         return {
             m.name: m.type
-            for m in msgspec.structs.fields(cls)
-            if issubclass(m.type, ParamsCategory)
+            for m in structs.fields(cls)
+            if issubclass(m.type, ParamsCategoryBase)
         }
 
     @classmethod
@@ -171,11 +175,17 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
         )
 
 
-class ParamsCategory(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
+class _ParamsCategoryMeta(StructMeta, ABCMeta):
+    """Metaclass for mission parameter categories."""
+
+
+class ParamsCategoryBase(
+    Struct, metaclass=_ParamsCategoryMeta, kw_only=True, forbid_unknown_fields=True
+):
     """Base class for mission parameter categories."""
 
 
-class BasicParams(ParamsCategory, kw_only=True):
+class BasicParams(ParamsCategoryBase):
     """Basic mission parameters."""
 
     ### ScenarioParams
@@ -206,10 +216,11 @@ class BasicParams(ParamsCategory, kw_only=True):
     settingsTimeMultiplier: int
 
     magRepack: bool | None = None
-    """Removed in A3U v13.6.0. Optional for backward compatibility."""
+    """Removed in A3U v13.6.0.
+    Optional for backward compatibility; defaults to `None`."""
 
 
-class AIParams(ParamsCategory, kw_only=True):
+class AIParams(ParamsCategoryBase):
     """AI and Balance mission parameters."""
 
     distanceSPWN: int
@@ -292,7 +303,7 @@ class AIParams(ParamsCategory, kw_only=True):
     A3A_ultimate_lockpickKitBreakChance: int
 
 
-class BMParams(ParamsCategory, kw_only=True):
+class BMParams(ParamsCategoryBase):
     """BlackMarket mission parameters."""
 
     disableTrader: bool
@@ -303,11 +314,11 @@ class BMParams(ParamsCategory, kw_only=True):
     A3U_blackMarketDiscountWeapon: int
     A3A_ultimate_disableBazaar: bool | None = None
     """Added in A3U v12.4.0. Not structurally part of BMParams, but an addon.
-    Optional for compatibility."""
+    Optional for backward compatibility; defaults to `None`."""
     # Ref: https://github.com/Antistasi-Ultimate-Community/A3-Antistasi-Ultimate/blob/unstable/A3A/addons/bazaar/Params.hpp
 
 
-class BuilderParams(ParamsCategory, kw_only=True):
+class BuilderParams(ParamsCategoryBase):
     """Builder mission parameters."""
 
     A3A_builderPermissions: int
@@ -319,7 +330,7 @@ class BuilderParams(ParamsCategory, kw_only=True):
     maxConstructions: int
 
 
-class LootParams(ParamsCategory, kw_only=True):
+class LootParams(ParamsCategoryBase):
     """Loot mission parameters."""
 
     ### UnlockParams
@@ -366,7 +377,7 @@ class LootParams(ParamsCategory, kw_only=True):
     helmetLossSound: bool
 
 
-class DevelopmentParams(ParamsCategory, kw_only=True):
+class DevelopmentParams(ParamsCategoryBase):
     """Development mission parameters."""
 
     LogLevel: int

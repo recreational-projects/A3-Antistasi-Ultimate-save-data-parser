@@ -5,15 +5,13 @@ See also https://community.bistudio.com/wiki/Position
 
 from typing import TYPE_CHECKING, Self
 
-import msgspec
+from msgspec import Struct
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
 
-class Position(
-    msgspec.Struct, array_like=True, forbid_unknown_fields=True, kw_only=True
-):
+class Position(Struct, array_like=True, forbid_unknown_fields=True, kw_only=True):
     """A 3D position in the world.
 
     +`x` North, +`y` East, +`z` up in meters.
@@ -37,9 +35,7 @@ class Position(
         return cls(x=value[0], y=value[1], z=value[2])
 
 
-class Position2D(
-    msgspec.Struct, array_like=True, forbid_unknown_fields=True, kw_only=True
-):
+class Position2D(Struct, array_like=True, forbid_unknown_fields=True, kw_only=True):
     """A 2D position in the world, corresponding to Arma 3's 'Position2D'.
 
     +`x` North, +`y` East in meters.
