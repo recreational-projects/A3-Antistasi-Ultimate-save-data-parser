@@ -268,8 +268,10 @@ class SaveData(msgspec.Struct, kw_only=True):
     prestigeBLUFOR: list[float]
     aggressionInvaders: list[object]
     testingTimerIsActive: bool
-    saveDataPlugins: dict[object, object]
     addonVics: list[object]
+
+    saveDataPlugins: dict[object, object] | None = None
+    """Removed in AU 13.6.0. Optional for backward compatibility."""
 
 
 class PosHQ(msgspec.Struct, array_like=True, kw_only=True, forbid_unknown_fields=True):

@@ -1,18 +1,20 @@
 # A3-Antistasi-Ultimate-save-data-parser
 
-Python library to parse [Antistasi Ultimate ('AU')](https://antistasiultimate.com/) save data that's been exported from the game as JSON.
-This feature was added in AU v12.2.0.
+Python library to parse [Antistasi Ultimate ('A3U')](https://antistasiultimate.com/) save data that's been exported from the game as JSON.
+This export feature was added in A3U v12.2.0.
+
+A key use case is to plot object positions on a map.
 
 Pre-release/beta.
 
 * Designed to work with JSON from any AU >= 12.2.0 game
 * Outputs [`msgspec.Struct`](https://msgspec.dev/) class instances, validating all data types
-* `params` is parsed as a hierarchical `Params` class
-* Parameters from A3UE extenders aren't parsed at the moment
-* SteamId64s are converted to `int` and validated as 17 digit
-* players' data is parsed to `SaveData.players`, a `dict` mapping SteamId64: `PlayerData` class
-* Datetime values are parsed as Python `datetime.datetime` built-in objects
-* Position values are parsed as `Position` or `Position2D` classes where feasible
+* Converts:
+    * `params` to a hierarchical `Params` class
+    * SteamId64s to `int` and validated as 17 digit
+    * players' data to `SaveData.players`, a `dict` mapping SteamId64: `PlayerData` class
+    * Datetime values to Python `datetime.datetime` built-in objects
+    * Position values to `Position` or `Position2D` classes where feasible
 
 
 ## Installing
@@ -20,13 +22,13 @@ Pre-release/beta.
 From GitHub, specifying a version via tag, e.g:
 
 ```shell
-uv add git+https://github.com/recreational-projects/A3-Antistasi-Ultimate-save-data-parser --tag v0.13.0
+uv add git+https://github.com/recreational-projects/A3-Antistasi-Ultimate-save-data-parser --tag v0.14.0
 ```
 
 or with `pip`:
 
 ```shell
-pip install git+https://github.com/recreational-projects/A3-Antistasi-Ultimate-save-data-parser@v0.13.0
+pip install git+https://github.com/recreational-projects/A3-Antistasi-Ultimate-save-data-parser@v0.14.0
 ```
 
 
