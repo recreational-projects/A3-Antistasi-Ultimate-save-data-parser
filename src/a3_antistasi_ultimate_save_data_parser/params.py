@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, ClassVar, Self
 import msgspec
 
 if TYPE_CHECKING:
-    from a3_antistasi_ultimate_save_data_parser.types import _JSONDictNode
+    from .types import _JSONDictNode
 
 
 class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
@@ -211,7 +211,6 @@ class BasicParams(ParamsCategory, kw_only=True):
     tkPunish: bool
 
     ### ScriptParams
-    magRepack: bool
     RRTurretMagazines: bool
     newCarTowing: bool
 
@@ -223,6 +222,9 @@ class BasicParams(ParamsCategory, kw_only=True):
     A3A_isZeusAFK: bool
     A3A_GCThreshold: int
     settingsTimeMultiplier: int
+
+    magRepack: bool | None = None
+    """Removed in A3U v13.6.0. Optional for backward compatibility."""
 
 
 class AIParams(ParamsCategory, kw_only=True):
@@ -312,15 +314,15 @@ class BMParams(ParamsCategory, kw_only=True):
     """BlackMarket mission parameters."""
 
     disableTrader: bool
-    A3A_ultimate_disableBazaar: bool | None = None
-    # Added in AU 12.4.0.0. Not structurally part of BMParams, but an addon.
-    # Ref: https://github.com/Antistasi-Ultimate-Community/A3-Antistasi-Ultimate/blob/unstable/A3A/addons/bazaar/Params.hpp
-    # Optional for compatibility.
     A3A_ultimate_trader_selling_sellPriceMultiplier: int
     vanillaArmsDealer: bool
     blackMarketIgnoreRequirements: bool
     A3U_blackMarketDiscountVehicle: int
     A3U_blackMarketDiscountWeapon: int
+    A3A_ultimate_disableBazaar: bool | None = None
+    """Added in A3U v12.4.0. Not structurally part of BMParams, but an addon.
+    Optional for compatibility."""
+    # Ref: https://github.com/Antistasi-Ultimate-Community/A3-Antistasi-Ultimate/blob/unstable/A3A/addons/bazaar/Params.hpp
 
 
 class BuilderParams(ParamsCategory, kw_only=True):
@@ -387,10 +389,6 @@ class ExtenderParams(ParamsCategory, kw_only=True):
 
     No members at present.
     """
-
-    # A3UE_YourExtenderName_ParamName: object | None = None
-    # Probably came from placeholder code in an in-development extender?
-    # Describes expected format.
 
 
 class ExperimentalParams(ParamsCategory, kw_only=True):

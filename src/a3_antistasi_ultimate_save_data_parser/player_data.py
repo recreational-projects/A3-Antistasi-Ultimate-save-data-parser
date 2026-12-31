@@ -4,10 +4,10 @@ from typing import TYPE_CHECKING, Any, Self
 
 import msgspec
 
-from a3_antistasi_ultimate_save_data_parser.types import _is_steam_id_64
+from .types import _is_steam_id_64
 
 if TYPE_CHECKING:
-    from a3_antistasi_ultimate_save_data_parser.types import SteamId64
+    from .types import SteamId64
 
 _SOURCE_PLAYER_FIELDS_PREFIX = "player_"
 
@@ -65,7 +65,7 @@ def _steam_id_64_from_player_data_key(key: str) -> int:
         err_msg = (
             f"Invalid key '{key}': doesn't start with '{_SOURCE_PLAYER_FIELDS_PREFIX}'"
         )
-        raise TypeError(err_msg)
+        raise ValueError(err_msg)
 
     steam_id = int(
         key.removeprefix(_SOURCE_PLAYER_FIELDS_PREFIX).split("_", maxsplit=1)[0]
