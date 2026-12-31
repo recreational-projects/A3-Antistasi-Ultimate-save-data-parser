@@ -14,7 +14,7 @@ Pre-release/beta.
     * SteamId64s to `int` and validated as 17 digit
     * players' data to `SaveData.players`, a `dict` mapping SteamId64: `PlayerData` class
     * Datetime values to Python `datetime.datetime` built-in objects
-    * Position values to `Position` or `Position2D` classes where feasible
+    * Position and heading values to `Position`, `Position2D`, `Heading` classes where feasible
 
 
 ## Installing
