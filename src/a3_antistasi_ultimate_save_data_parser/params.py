@@ -99,24 +99,6 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
     Doesn't directly correspond to a source JSON key,
     but reflects AU source code structure.
     """
-    extender: ExtenderParams
-    """Contains Extender mission parameters as an `ExtenderParams` instance.
-
-    Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
-    """
-    experimental: ExperimentalParams
-    """Contains Experimental mission parameters as an `ExperimentalParams` instance.
-
-    Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
-    """
-    deprecated: DeprecatedParams
-    """Contains Deprecated mission parameters as a `DeprecatedParams` instance.
-
-    Doesn't directly correspond to a source JSON key,
-    but reflects AU source code structure.
-    """
     development: DevelopmentParams
     """Contains Development mission parameters as a `DevelopmentParams` instance.
 
@@ -125,7 +107,7 @@ class Params(msgspec.Struct, kw_only=True, forbid_unknown_fields=True):
     """
     A3A_flagGarageBlock: int
     extra: dict = {}
-    """Contains aditional mission parameters, e.g. from extender mods, as a `dict`.
+    """Contains additional mission parameters, e.g. from extender mods, as a `dict`.
 
     Doesn't directly correspond to a source JSON key.
     """
@@ -384,29 +366,8 @@ class LootParams(ParamsCategory, kw_only=True):
     helmetLossSound: bool
 
 
-class ExtenderParams(ParamsCategory, kw_only=True):
-    """Extender mission parameters.
-
-    No members at present.
-    """
-
-
-class ExperimentalParams(ParamsCategory, kw_only=True):
-    """Experimental mission parameters.
-
-    No members at present.
-    """
-
-
 class DevelopmentParams(ParamsCategory, kw_only=True):
     """Development mission parameters."""
 
     LogLevel: int
     A3A_logDebugConsole: int
-
-
-class DeprecatedParams(ParamsCategory, kw_only=True):
-    """Deprecated mission parameters.
-
-    No members at present.
-    """
