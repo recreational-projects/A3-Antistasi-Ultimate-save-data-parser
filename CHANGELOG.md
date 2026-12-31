@@ -5,7 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## UNRELEASED - 2026-12-31
+
+### Added
+
+* Parse JSON from A3U v13.x. Not all new fields are supported
+* Ignore more non-data params, e.g. '*Params', '*Spacer', '*Spacer?'
+* `Heading` type alias
+* `ParamsCategoryBase` base class
+* Docs: improved documentation
+
+### Fixed
+
+* `Params.__DERIVED__FIELDS__` was incomplete
+
+### Removed
+
+* Unused `Params.extender|experimental|deprecated`
+
+
 ## [0.14.0] - 2026-12-29
+
+### Added
 
 * Extract non-core mod params (e.g. from Extenders) to `Params.extra` dict
 * Improve `scripts/check.py`
