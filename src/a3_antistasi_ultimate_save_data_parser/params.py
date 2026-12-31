@@ -25,7 +25,7 @@ _IGNORED_KEYS: frozenset[str] = frozenset(
     }
 )
 _PARAMS_HEADING_SUFFIX = "Params"
-_PARAMS_SPACER_SUFFIX = "ParamsSpacer"
+_PARAMS_SPACER_SUFFIX = "Spacer"
 """"Artifacts of in-game UI."""
 
 
