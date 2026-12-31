@@ -4,8 +4,8 @@ from itertools import chain
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-import msgspec
 import pytest
+from msgspec import json as msgspec_json
 
 from a3_antistasi_ultimate_save_data_parser.params import Params
 
@@ -83,7 +83,7 @@ class TestParams:
     def source_dict_with_extras(self, source_dict: _JSONDictNode) -> _JSONDictNode:
         """Return sample data `str`."""
         dict_ = source_dict
-        extras = msgspec.json.decode(_JSON_ADDITIONS_PATH.read_text())
+        extras = msgspec_json.decode(_JSON_ADDITIONS_PATH.read_text())
         dict_.update(**extras)
         return dict_
 

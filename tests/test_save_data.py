@@ -7,8 +7,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from uuid import UUID
 
-import msgspec
 import pytest
+from msgspec import json as msgspec_json
+from msgspec import structs
 
 from a3_antistasi_ultimate_save_data_parser.params import Params
 from a3_antistasi_ultimate_save_data_parser.player_data import PlayerData
@@ -38,7 +39,7 @@ class TestSaveData:
         """
         # arrange
         sample_data_root_keys = set(base_sample_dict.keys())
-        save_data_field_names = {f.name for f in msgspec.structs.fields(SaveData)}
+        save_data_field_names = {f.name for f in structs.fields(SaveData)}
         # act
         # assert
         assert sample_data_root_keys.issuperset(
@@ -79,7 +80,7 @@ class TestSaveData:
     def complex_sample_str(self, base_sample_dict: _JSONDictNode) -> str:
         """Return sample data `str`."""
         dict_ = base_sample_dict.copy()
-        overrides = msgspec.json.decode(_JSON_OVERRIDES_PATH.read_text())
+        overrides = msgspec_json.decode(_JSON_OVERRIDES_PATH.read_text())
         dict_.update(**overrides)
         return json.dumps(dict_)
 
