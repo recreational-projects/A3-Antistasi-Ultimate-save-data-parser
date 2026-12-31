@@ -13,6 +13,22 @@ if TYPE_CHECKING:
     from .types import _JSONDictNode
 
 
+_IGNORED_KEYS: frozenset[str] = frozenset(
+    {
+        # removed:
+        "A3A_showGroupBar",
+        # Removed in A3U 12.3.0.0
+        # May appear in new exports made from A3U >= 12.2.0.0 saves,
+        # but not supported by this library.
+        "A3UE_YourExtenderName_ParamName",
+        # Explicitly discard these placeholders, probably from in-dev extender
+    }
+)
+_PARAMS_HEADING_SUFFIX = "Params"
+_PARAMS_SPACER_SUFFIX = "ParamsSpacer"
+""""Artifacts of in-game UI."""
+
+
 class Params(Struct, kw_only=True, forbid_unknown_fields=True):
     """Mission parameters.
 
@@ -21,54 +37,6 @@ class Params(Struct, kw_only=True, forbid_unknown_fields=True):
 
     __DERIVED_FIELDS__: ClassVar[set[str]] = {"extra"}
     """@public Fields that are derived during parsing, so will never be in input."""
-
-    _NON_DATA_KEYS: ClassVar[frozenset[str]] = frozenset(
-        {
-            "AllParams",
-            # basic:
-            "BasicParams",
-            "ScenarioParams",
-            "MemberParams",
-            "ScriptParams",
-            "TimerParams",
-            # ai and balance:
-            "AIParams",
-            "RebelBalanceParams",
-            "AIBalanceParams",
-            "MiscBalanceParams",
-            # bm:
-            "BMParams",
-            # builder:
-            "BuilderParams",
-            # loot:
-            "LootParams",
-            "CrateParams",
-            "VehicleLootParams",
-            "MiscLootParams",
-            # extender:
-            "ExtenderParams",
-            # experimental:
-            "ExperimentalParams",
-            # development:
-            "DevelopmentParams",
-            # deprecated:
-            "DeprecatedParams",
-        }
-    )
-    _NON_DATA_KEY_SUFFIX_PATTERNS: ClassVar[tuple[str, ...]] = ("Spacer", "Spacer2")
-    """"Artifacts of in-game UI."""
-    _IGNORED_KEYS: ClassVar[frozenset[str]] = frozenset(
-        {
-            # removed:
-            "A3A_showGroupBar",
-            # Removed in A3U 12.3.0.0
-            # May appear in new exports made from A3U >= 12.2.0.0 saves,
-            # but not supported by this library.
-            "YourExtenderNameParams",
-            "A3UE_YourExtenderName_ParamName",
-            # Explicitly discard these placeholders, probably from in-dev extender
-        }
-    )
 
     basic: BasicParams
     """Contains Basic mission parameters as a `BasicParams` instance.
@@ -168,11 +136,7 @@ class Params(Struct, kw_only=True, forbid_unknown_fields=True):
     @classmethod
     def _is_ignored_key(cls, key: str) -> bool:
         """Check if a specific key should be excluded from parameter construction."""
-        return (
-            key in cls._NON_DATA_KEYS
-            or key in cls._IGNORED_KEYS
-            or key.endswith(cls._NON_DATA_KEY_SUFFIX_PATTERNS)
-        )
+        return key in _IGNORED_KEYS or _is_non_data_key(key)
 
 
 class _ParamsCategoryMeta(StructMeta, ABCMeta):
@@ -382,3 +346,13 @@ class DevelopmentParams(ParamsCategoryBase):
 
     LogLevel: int
     A3A_logDebugConsole: int
+
+
+def _is_non_data_key(value: str) -> bool:
+    """Check if a specific key should be excluded from parameter construction.
+
+    Separate function for testing and use in scripts.
+    """
+    return value.endswith((_PARAMS_HEADING_SUFFIX, _PARAMS_SPACER_SUFFIX)) or value[
+        :-1
+    ].endswith(_PARAMS_SPACER_SUFFIX)

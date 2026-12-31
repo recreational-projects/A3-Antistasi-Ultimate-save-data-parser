@@ -74,6 +74,7 @@ class TestParams:
             (set(p.__struct_fields__) | _p_sub_params_relevant_keys)
             - _sub_params_types.keys()
             - Params.__DERIVED_FIELDS__
+            - Params._keys_to_ignore(source_dict)
         )
         assert my_params_relevant_keys == source_dict.keys() - Params._keys_to_ignore(
             source_dict
