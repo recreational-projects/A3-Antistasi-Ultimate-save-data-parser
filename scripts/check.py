@@ -24,7 +24,7 @@ import msgspec
 # pyrefly: ignore[missing-import]
 from rich.pretty import pprint
 
-from a3_antistasi_ultimate_save_data_parser.params import Params
+from a3_antistasi_ultimate_save_data_parser.params import Params, _is_non_data_key
 from a3_antistasi_ultimate_save_data_parser.player_data import (
     _SOURCE_PLAYER_FIELDS_PREFIX,
     _steam_id_64_from_player_data_key,
@@ -84,12 +84,9 @@ def main() -> None:
     extra_params_input_keys = {
         k
         for k in set(
-            input_dict["params"].keys()
-            - params_handled_keys
-            - player_input_keys
-            - Params._NON_DATA_KEYS
+            input_dict["params"].keys() - params_handled_keys - player_input_keys
         )
-        if not k.endswith(Params._NON_DATA_KEY_SUFFIX_PATTERNS)
+        if not _is_non_data_key(k)
     }
 
     print("\nPARAMS:")
