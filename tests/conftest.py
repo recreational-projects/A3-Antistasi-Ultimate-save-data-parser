@@ -9,23 +9,33 @@ import pytest
 if TYPE_CHECKING:
     from a3_antistasi_ultimate_save_data_parser.types import _JSONDictNode
 
-_JSON_BASE_SAMPLE_PATH = Path(__file__).parent / "base_sample.json"
-"""NB: this is a composite sample and won't be internally consistent."""
+
+_SAMPLE_DATA_FILES = {
+    "v12": "default_game_a3u_v12-4-1.json",
+    "v13": "default_game_a3u_v13-6-0.json",
+}
+
+
+@pytest.fixture(params=tuple(_SAMPLE_DATA_FILES.keys()))
+def save_data_path(request: pytest.FixtureRequest) -> Path:
+    """Return path to a versioned JSON sample."""
+    return Path(__file__).parent / _SAMPLE_DATA_FILES[request.param]
 
 
 @pytest.fixture
-def base_sample_path() -> Path:
-    """Return sample data `str`."""
-    return _JSON_BASE_SAMPLE_PATH
+def save_data_str(save_data_path: Path) -> str:
+    """Return versioned sample data `str`."""
+    return save_data_path.read_text()
 
 
 @pytest.fixture
-def base_sample_str() -> str:
-    """Return sample data `str`."""
-    return _JSON_BASE_SAMPLE_PATH.read_text()
+def save_data_dict(save_data_str: str) -> _JSONDictNode:
+    """Return versioned sample data `dict`."""
+    return msgspec.json.decode(save_data_str)
 
 
 @pytest.fixture
-def base_sample_dict(base_sample_str: str) -> _JSONDictNode:
-    """Return sample data `dict`."""
-    return msgspec.json.decode(base_sample_str)
+def save_data_v12_dict() -> _JSONDictNode:
+    """Return v12 sample data `dict` for v12-specific integration tests."""
+    path = Path(__file__).parent / _SAMPLE_DATA_FILES["v12"]
+    return msgspec.json.decode(path.read_text())

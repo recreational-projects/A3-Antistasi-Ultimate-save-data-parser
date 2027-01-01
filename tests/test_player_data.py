@@ -11,21 +11,21 @@ if TYPE_CHECKING:
 class TestPlayer:
     """Tests for `PlayerData` class."""
 
-    def test_from_raw_dict(self, base_sample_dict: _JSONDictNode) -> None:
+    def test_from_dict(self, save_data_dict: _JSONDictNode) -> None:
         """Test that `PlayerData` can be created from root of sample `dict`."""
         # arrange
         # act
         pd = PlayerData._from_raw_dict(
-            raw_dict=base_sample_dict, steam_id=12345678901234567
+            raw_dict=save_data_dict, steam_id=12345678901234567
         )
         # assert
         assert isinstance(pd, PlayerData)
 
-    def test_dict_from_raw_dict(self, base_sample_dict: _JSONDictNode) -> None:
+    def test_dict_from_dict(self, save_data_dict: _JSONDictNode) -> None:
         """Test that `PlayerData` dict can be created from root of sample `dict`."""
         # arrange
         # act
-        dict_ = PlayerData._dict_from_raw_dict(base_sample_dict)
+        dict_ = PlayerData._dict_from_raw_dict(save_data_dict)
         # assert
         assert dict_.keys() == {12345678901234567}
         assert isinstance(dict_[12345678901234567], PlayerData)
