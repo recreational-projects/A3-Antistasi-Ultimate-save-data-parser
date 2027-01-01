@@ -5,6 +5,7 @@ so don't conform to conventional Python 'PEP8' naming patterns.
 """
 
 from abc import ABCMeta
+from itertools import chain
 from typing import TYPE_CHECKING, ClassVar, Self
 
 from msgspec import Struct, StructMeta, ValidationError, convert, structs
@@ -364,3 +365,9 @@ def _is_non_data_key(value: str) -> bool:
     return value.endswith((_PARAMS_HEADING_SUFFIX, _PARAMS_SPACER_SUFFIX)) or value[
         :-1
     ].endswith(_PARAMS_SPACER_SUFFIX)
+
+
+def _sub_params_fields() -> chain[structs.FieldInfo]:
+    return chain.from_iterable(
+        structs.fields(cls_) for cls_ in Params._get_sub_params_types().values()
+    )
